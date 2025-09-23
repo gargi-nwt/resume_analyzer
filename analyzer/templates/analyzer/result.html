@@ -1,0 +1,45 @@
+<h2>Extracted Resume Text</h2>
+<p>{{ text }}</p>
+
+<hr>
+
+<h2>Detected Skills from Resume</h2>
+{% if resume_skills %}
+  <ul>
+    {% for skill in resume_skills %}
+      <li>{{ skill }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No skills detected.</p>
+{% endif %}
+
+{% if match_result %}
+  <hr>
+  <h2>Resume vs Job Description Match</h2>
+  <p><strong>Match Percentage:</strong> {{ match_result.match_percent }}%</p>
+
+  <h3>Matched Skills:</h3>
+  <ul>
+    {% for skill in match_result.matched_skills %}
+      <li>{{ skill }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Missing Skills:</h3>
+  <ul>
+    {% for skill in match_result.missing_skills %}
+      <li>{{ skill }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<hr>
+
+<h2>ATS Resume Score</h2>
+<p><strong>Total Score:</strong> {{ ats_score.total_score }} / 100</p>
+<ul>
+  <li><strong>JD Match Score:</strong> {{ ats_score.jd_score }} / 50</li>
+  <li><strong>Skill Score:</strong> {{ ats_score.skill_score }} / 30</li>
+  <li><strong>Completeness Score:</strong> {{ ats_score.completeness_score }} / 20</li>
+</ul>
