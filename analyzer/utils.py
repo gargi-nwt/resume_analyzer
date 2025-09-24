@@ -56,7 +56,7 @@ def score_resume(resume_text, jd_text=None):
     match_result = None
     if jd_text:
         match_result = match_resume_with_jd(resume_text, jd_text)
-        jd_score = match_result["match_percent"] * 0.5  # scale to 50
+        jd_score = match_result["match_percent"] * 0.5  
 
     skill_count = len(resume_skills)
     skill_score = min(skill_count, 15) / 15 * 30

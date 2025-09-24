@@ -1,9 +1,159 @@
-<h2>Extracted Resume Text</h2>
-<p>{{ text }}</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .score-high { color: #28a745; font-weight: bold; }
+        .score-medium { color: #ffc107; font-weight: bold; }
+        .score-low { color: #dc3545; font-weight: bold; }
+        .recommendation { margin: 15px 0; padding: 15px; border-left: 4px solid #007bff; background-color: #f8f9fa; }
+        .recommendation.high { border-left-color: #dc3545; }
+        .recommendation.medium { border-left-color: #ffc107; }
+        .recommendation.low { border-left-color: #28a745; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .skill-category { padding: 10px; background-color: #e9ecef; border-radius: 5px; }
+        .trend-up { color: #28a745; }
+        .trend-down { color: #dc3545; }
+        .trend-stable { color: #6c757d; }
+        .grade { font-size: 2em; font-weight: bold; text-align: center; margin: 20px 0; }
+        .grade.A { color: #28a745; }
+        .grade.B { color: #17a2b8; }
+        .grade.C { color: #ffc107; }
+        .grade.D { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI-Powered Resume Analysis Results</h1>
+    
+    <!-- Advanced Scoring Section -->
+    <div class="section">
+        <h2>📊 Advanced AI Scoring</h2>
+        <div class="grade {{ advanced_scoring.grade }}">{{ advanced_scoring.grade }}</div>
+        <p><strong>Total Score:</strong> <span class="score-high">{{ advanced_scoring.total_score }}/100</span></p>
+        
+        <div class="skills-grid">
+            <div>
+                <h4>Semantic Match</h4>
+                <p class="score-high">{{ advanced_scoring.semantic_score }}/100</p>
+            </div>
+            <div>
+                <h4>Skills Score</h4>
+                <p class="score-high">{{ advanced_scoring.skills_score }}/100</p>
+            </div>
+            <div>
+                <h4>Experience Score</h4>
+                <p class="score-high">{{ advanced_scoring.experience_score }}/100</p>
+            </div>
+            <div>
+                <h4>Education Score</h4>
+                <p class="score-high">{{ advanced_scoring.education_score }}/100</p>
+            </div>
+            <div>
+                <h4>Quality Score</h4>
+                <p class="score-high">{{ advanced_scoring.quality_score }}/100</p>
+            </div>
+        </div>
+    </div>
 
-<hr>
+    <!-- Smart Recommendations Section -->
+    <div class="section">
+        <h2>💡 Smart Recommendations</h2>
+        {% for rec in smart_recommendations %}
+        <div class="recommendation {{ rec.priority }}">
+            <h4>{{ rec.title }}</h4>
+            <p><strong>Priority:</strong> {{ rec.priority|title }}</p>
+            <p>{{ rec.description }}</p>
+            <p><strong>Action:</strong> {{ rec.action }}</p>
+        </div>
+        {% endfor %}
+    </div>
 
-<h2>Detected Skills from Resume</h2>
+    <!-- Advanced Skills Analysis -->
+    <div class="section">
+        <h2>🔧 Advanced Skills Analysis</h2>
+        <div class="skills-grid">
+            {% for category, skills in advanced_skills.items %}
+            <div class="skill-category">
+                <h4>{{ category|title }}</h4>
+                <ul>
+                    {% for skill in skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Trend Analysis Section -->
+    <div class="section">
+        <h2>📈 Market Trends & Analysis</h2>
+        
+        <h3>Market Position</h3>
+        <p><strong>Level:</strong> {{ trend_analysis.market_position.level }}</p>
+        <p><strong>Score:</strong> {{ trend_analysis.market_position.score }}/100</p>
+        <p><strong>Average Salary Potential:</strong> ${{ trend_analysis.market_position.avg_salary_potential|floatformat:0 }}</p>
+        
+        <h3>Industry Alignment</h3>
+        <p><strong>Alignment Level:</strong> {{ trend_analysis.industry_analysis.alignment_level }}</p>
+        <p><strong>Alignment Score:</strong> {{ trend_analysis.industry_analysis.alignment_score }}/100</p>
+        
+        <h3>Future Outlook</h3>
+        <p><strong>Predicted Demand:</strong> {{ trend_analysis.future_outlook.predicted_demand_score }}/100</p>
+        <p><strong>Predicted Salary Growth:</strong> ${{ trend_analysis.future_outlook.predicted_salary_growth|floatformat:0 }}</p>
+        <p><strong>Outlook:</strong> {{ trend_analysis.future_outlook.outlook }}</p>
+        
+        {% if trend_analysis.trend_analysis.trending_up %}
+        <h3>Trending Up Skills</h3>
+        <ul>
+            {% for skill in trend_analysis.trend_analysis.trending_up %}
+            <li class="trend-up">📈 {{ skill }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        
+        {% if trend_analysis.trend_analysis.trending_down %}
+        <h3>Trending Down Skills</h3>
+        <ul>
+            {% for skill in trend_analysis.trend_analysis.trending_down %}
+            <li class="trend-down">📉 {{ skill }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <!-- Quality Metrics Section -->
+    <div class="section">
+        <h2>📋 Quality Metrics</h2>
+        <div class="skills-grid">
+            <div>
+                <h4>Readability Score</h4>
+                <p>{{ quality_metrics.readability_score|floatformat:1 }}</p>
+            </div>
+            <div>
+                <h4>Word Count</h4>
+                <p>{{ quality_metrics.word_count }}</p>
+            </div>
+            <div>
+                <h4>Professional Score</h4>
+                <p>{{ quality_metrics.professional_score|floatformat:1 }}%</p>
+            </div>
+            <div>
+                <h4>Keyword Density</h4>
+                <p>{{ quality_metrics.keyword_density|floatformat:1 }}%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legacy Results (for comparison) -->
+    <div class="section">
+        <h2>📄 Basic Analysis (Legacy)</h2>
+        
+        <h3>Detected Skills</h3>
 {% if resume_skills %}
   <ul>
     {% for skill in resume_skills %}
@@ -15,18 +165,17 @@
 {% endif %}
 
 {% if match_result %}
-  <hr>
-  <h2>Resume vs Job Description Match</h2>
+        <h3>Job Description Match</h3>
   <p><strong>Match Percentage:</strong> {{ match_result.match_percent }}%</p>
 
-  <h3>Matched Skills:</h3>
+        <h4>Matched Skills:</h4>
   <ul>
     {% for skill in match_result.matched_skills %}
       <li>{{ skill }}</li>
     {% endfor %}
   </ul>
 
-  <h3>Missing Skills:</h3>
+        <h4>Missing Skills:</h4>
   <ul>
     {% for skill in match_result.missing_skills %}
       <li>{{ skill }}</li>
@@ -34,12 +183,26 @@
   </ul>
 {% endif %}
 
-<hr>
-
-<h2>ATS Resume Score</h2>
-<p><strong>Total Score:</strong> {{ ats_score.total_score }} / 100</p>
-<ul>
-  <li><strong>JD Match Score:</strong> {{ ats_score.jd_score }} / 50</li>
-  <li><strong>Skill Score:</strong> {{ ats_score.skill_score }} / 30</li>
-  <li><strong>Completeness Score:</strong> {{ ats_score.completeness_score }} / 20</li>
+        <h3>Basic ATS Score</h3>
+        <p><strong>Total Score:</strong> {{ ats_score.total_score }}/100</p>
+        <ul>
+            <li><strong>JD Match Score:</strong> {{ ats_score.jd_score }}/50</li>
+            <li><strong>Skill Score:</strong> {{ ats_score.skill_score }}/30</li>
+            <li><strong>Completeness Score:</strong> {{ ats_score.completeness_score }}/20</li>
 </ul>
+    </div>
+
+    <!-- Extracted Text -->
+    <div class="section">
+        <h2>📝 Extracted Resume Text</h2>
+        <div style="max-height: 300px; overflow-y: auto; background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
+            <p>{{ text }}</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'dashboard' %}" style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">View Dashboard</a>
+        <a href="{% url 'home' %}" style="background-color: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-left: 10px;">Analyze Another Resume</a>
+    </div>
+</body>
+</html>

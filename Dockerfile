@@ -2,7 +2,6 @@ FROM python:3.10-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
-RUN apt-get update && rm -rf /var/lib/apt/lists/*
 
 
 COPY requirements.txt .
